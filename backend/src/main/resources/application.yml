@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+spring:
+  application.name: taskflow
+  lifecycle.timeout-per-shutdown-phase: 25s
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/taskflow}
+    username: ${DB_USER:taskflow}
+    password: ${DB_PASSWORD}
+    hikari.maximum-pool-size: ${DB_POOL_SIZE:12}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  flyway.enabled: true
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.show-details: never
+springdoc:
+  swagger-ui.disable-swagger-default-url: true
+  paths-to-match: /api/**
+taskflow:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl: ${JWT_TTL:PT2H}
+  worker:
+    enabled: ${WORKER_ENABLED:true}
+    threads: ${WORKER_THREADS:4}
+    poll-ms: ${WORKER_POLL_MS:300}
+    reap-ms: ${WORKER_REAP_MS:2000}
+    age-seconds: ${WORKER_AGING_SECONDS:30}
+    lease: ${WORKER_LEASE:PT60S}
+    default-attempts: ${WORKER_DEFAULT_ATTEMPTS:3}
+    base-backoff: ${WORKER_BASE_BACKOFF:PT5S}
+    max-backoff: ${WORKER_MAX_BACKOFF:PT5M}
